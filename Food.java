@@ -6,14 +6,12 @@ public class Food {
         Scanner sc = new Scanner(System.in);
         System.out.println("enter the food item (pizza, burger, pasta)");
         String foodItem = sc.next();
-        System.out.println("enter the distance in kms");
-        int distance = sc.nextInt();
         System.out.println("enter the coupon code");
         String couponCode = sc.next();
-        finalBill(foodItem, distance, couponCode);
+        finalBill(foodItem, couponCode);
     sc.close();
     }
-    
+
     static String fooditem(String item){
         if (item.equals("pizza")){
             return "pizza";
@@ -38,16 +36,30 @@ public class Food {
             }
         }
 
-
-    static double deliveryCharges(int distance){
-        if (distance <= 10){
-            return 0;
-        } else if (distance <= 20){
-            return 2*distance;
-        } else if (distance <= 30){
-            return 3*distance;
+    static String location (){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("enter the location (MIT ADT, MIT WPU, MIT COE)");
+        String location = sc.nextLine();
+        if (location.equals("MIT ADT")){
+            return "MIT ADT";
+        } else if (location.equals("MIT WPU")){
+            return "MIT WPU";
+        } else if (location.equals("MIT COE")){
+            return "MIT COE";
         } else {
-            return 5*distance;
+            return "invalid location";
+        }
+        
+    } 
+    static double deliveryCharges(String location){
+        if (location.equals("MIT WPU")){
+            return 0;
+        } else if (location.equals("MIT ADT")){
+            return 2*10;
+        } else if (location.equals("MIT COE")){
+            return 3*20;
+        } else {
+            return 5*40;
         }
     }
 
@@ -70,13 +82,15 @@ public class Food {
             }
         }
 
-        static void finalBill(String foodItem, int distance, String couponCode){
+        static void finalBill(String foodItem, String couponCode){
             int foodBill = getFoodBill(foodItem);
-            double delivery = deliveryCharges(distance);
+            String location = location();
+            double delivery = deliveryCharges(location);
             double total = totalBill(foodBill, delivery);
             double gstTotal = applyGST(total);
             double finalAmount = applyCoupon(gstTotal, couponCode);
             System.out.println("final bill amount: " + finalAmount);
+        
         }
         
 }

@@ -5,7 +5,8 @@ public class Discountfn {
         System.out.println("enter the total bill amount");
         int billAmount = sc.nextInt();
         System.out.println("discounted bill amount: " + bill(billAmount));
-
+        
+    sc.close();
     }
     static int bill(int billAmount){
         if (billAmount > 5000){
@@ -17,5 +18,6 @@ public class Discountfn {
         } else {
             return billAmount;
         }
+
     }
 }
