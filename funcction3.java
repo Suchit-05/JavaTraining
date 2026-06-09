@@ -40,6 +40,7 @@ public class funcction3 {
 
         
         System.out.println("grade: " + grade(percentage(sum(maths, science, english, history, geography))));
+    sc.close();
     }
 
 }
